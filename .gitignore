@@ -1,0 +1,19 @@
+# Kernel module build artifacts
+*.ko
+*.o
+*.mod
+*.mod.c
+*.mod.o
+*.order
+*.symvers
+*.cmd
+.tmp_versions/
+Module.symvers
+modules.order
+
+# Python
+__pycache__/
+*.pyc
+
+# ftrace dump output
+ftrace_wq_*.txt

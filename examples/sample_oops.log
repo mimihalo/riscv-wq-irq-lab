@@ -1,0 +1,35 @@
+[  142.837291] irq_leak_trigger: simulate_leak: starting work (irqs=on)
+[  142.837304] irq_leak_trigger: simulate_leak: inside lock (irqs=off)
+[  142.837318] irq_leak_trigger: simulate_leak: error path hit! detecting IRQ state leak...
+[  142.837341] irq_leak_trigger: real_leak: INTENTIONALLY leaking IRQ state!
+[  142.837352] irq_leak_trigger: This WILL crash the kernel. QEMU only!
+[  142.838109] ------------[ cut here ]------------
+[  142.838121] kernel BUG at kernel/workqueue.c:2985!
+[  142.838134] Kernel BUG [#1] SMP
+[  142.838139] Modules linked in: irq_leak_trigger
+[  142.838157] CPU: 0 PID: 23 Comm: kworker/0:1 Not tainted 6.6.0-rc4 #1
+[  142.838169] Hardware name: riscv-virtio,qemu (DT)
+[  142.838178] Workqueue: irq_leak_wq real_leak_work
+[  142.838195] epc : worker_thread+0x1d4/0x3a8
+[  142.838203]  ra : kthread+0xe8/0xf8
+[  142.838211] epc : ffffffff800c4a3c ra : ffffffff800d1e8c sp : ff20000000123dc0
+[  142.838220]  gp : ffffffff81503e08 tp : ff6000000248f400 t0 : ff20000000123e50
+[  142.838229]  t1 : 0000000000000001 t2 : 0000000000000000 s0 : ff20000000123e00
+[  142.838237]  s1 : ff60000003a82800 a0 : 0000000000000000 a1 : ffffffff81503e08
+[  142.838245]  a2 : 0000000000000000 a3 : 0000000000000000 a4 : 0000000000000001
+[  142.838253]  a5 : 0000000000000000 a6 : 0000000000000001 a7 : 0000000000000000
+[  142.838261]  s2 : ff60000003a82800 s3 : 0000000000000000 s4 : ff60000003a82840
+[  142.838269]  s5 : 0000000000000000 s6 : 0000000000000000 s7 : ffffffff81503e08
+[  142.838277]  s8 : ff60000003a82800 s9 : 0000000000000001 s10: 0000000000000000
+[  142.838285]  s11: 0000000000000000 t3 : 0000000000000000 t4 : 0000000000000000
+[  142.838292]  t5 : 0000000000000000 t6 : ff20000000123df8
+[  142.838299] status: 0000000200000100 badaddr: 0000000000000000 cause: 0000000000000003
+[  142.838311] [<ffffffff800c4a3c>] worker_thread+0x1d4/0x3a8
+[  142.838321] Call Trace:
+[  142.838327] [<ffffffff800c4a3c>] worker_thread+0x1d4/0x3a8
+[  142.838336] [<ffffffff800d1e8c>] kthread+0xe8/0xf8
+[  142.838344] [<ffffffff80003ad4>] ret_from_fork+0x14/0x18
+[  142.838357] ---[ end trace 0000000000000001 ]---
+[  142.838364] Kernel panic - not syncing: Fatal exception
+[  142.838372] SMP: stopping secondary CPUs
+[  142.838391] ---[ end Kernel panic - not syncing: Fatal exception ]---
